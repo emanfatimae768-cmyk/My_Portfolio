@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Eman Fatima — About</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* ---------- Color palette & base ---------- */
+    :root{
+      --bg-dark: #02383a;
+      --teal: #00c4d1;
+      --cyan: #00e6f0;
+      --card: rgba(0,0,0,0.35);
+      --glass: rgba(255,255,255,0.03);
+      --text: #eafcff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(0,230,240,0.06), transparent 8%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(0,196,209,0.04), transparent 8%),
+        linear-gradient(180deg, var(--bg-dark) 0%, #003f3f 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      min-height:100vh;
+    }
+
+    /* ---------- container ---------- */
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+
+    /* ---------- NAV ---------- */
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:18px 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border-radius:14px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.45);
+      margin-bottom:30px;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--cyan));
+      box-shadow: 0 0 14px rgba(0,230,240,0.25), inset 0 -6px 18px rgba(0,0,0,0.25);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#002b2b;
+      font-size:20px;
+    }
+    .brand h1{margin:0;font-size:20px;letter-spacing:1px;color:var(--teal);text-shadow:0 2px 8px rgba(0,230,240,0.12)}
+    .nav-links a{
+      color:var(--text);text-decoration:none;margin-left:18px;font-weight:600;
+      position:relative;padding:6px 10px;border-radius:999px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover{
+      color:#001d1f;
+      background:linear-gradient(90deg,var(--teal),var(--cyan));
+      box-shadow: 0 6px 20px rgba(0,206,220,0.14), 0 0 18px rgba(0,230,240,0.09);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      background: url('images/hero.jpg') center/cover no-repeat;
+      border-radius:16px;
+      padding:36px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+      color:var(--text);
+      box-shadow: 0 24px 40px rgba(0,0,0,0.5);
+      min-height:320px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+      border-radius:16px;
+      pointer-events:none;
+    }
+
+    .hero-left{
+      z-index:2; max-width:62%;
+    }
+    .title-small{
+      font-size:13px;color:var(--teal);letter-spacing:2px;margin-bottom:10px;
+      text-shadow:0 6px 14px rgba(0,230,240,0.06);
+    }
+    .hero-title{
+      font-size:52px;margin:0 0 12px 0;color:var(--cyan);
+      letter-spacing:1px;
+      text-shadow:
+        0 2px 12px rgba(0,230,240,0.12),
+        0 0 26px rgba(0,230,240,0.25);
+    }
+    .hero-sub{
+      color: #cfeff0;font-size:15px;line-height:1.6;z-index:2;
+    }
+
+    .hero-right{
+      margin-left:auto; z-index:2;
+    }
+    .profile{
+      width:170px;height:220px;border-radius:12px;overflow:hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 28px rgba(0,230,240,0.06) inset;
+      border: 1px solid rgba(0,230,240,0.08);
+    }
+    .profile img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ---------- content cards ---------- */
+    .card{
+      margin-top:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:28px;border:1px solid rgba(0,0,0,0.25);
+      box-shadow: 0 20px 36px rgba(0,0,0,0.45);
+    }
+
+    /* ABOUT TEXT */
+    .about-grid{display:flex;gap:30px;align-items:flex-start}
+    .about-left{flex:1}
+    .about-left h2{color:var(--teal);margin-top:0;text-shadow:0 8px 24px rgba(0,230,240,0.06)}
+    .about-left p{color:#dff7f8;line-height:1.6}
+
+    /* SKILLS */
+    .skills{margin-top:18px}
+    .skills h3{color:var(--teal);margin-bottom:12px}
+    .skill-item{margin-bottom:14px}
+    .skill-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#d9fbfb}
+    .bar{
+      height:12px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .bar > i{
+      display:block;height:100%;
+      background: linear-gradient(90deg,var(--teal),var(--cyan));
+      box-shadow: 0 6px 20px rgba(0,206,220,0.16), 0 0 20px rgba(0,230,240,0.10);
+    }
+
+    /* PROFILE INFO (right column) */
+    .about-right{width:260px}
+    .info-box{background:var(--card);padding:14px;border-radius:10px;margin-bottom:14px}
+    .info-box h4{margin:0;color:var(--teal)}
+    .info-box p{margin:6px 0 0 0;color:#dbeff0;font-size:14px}
+
+    /* CONTACT ICONS (glowing) */
+    .contact-row{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .contact-btn{
+      display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);
+      width:92px;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.08));
+      border: 1px solid rgba(0,230,240,0.06);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 18px rgba(0,230,240,0.06) inset;
+    }
+    .contact-icon{
+      width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--teal),var(--cyan));color:#002b2b;font-weight:700;
+      box-shadow: 0 6px 22px rgba(0,230,240,0.12), 0 0 18px rgba(0,230,240,0.08);
+      margin-bottom:8px;
+    }
+    .contact-btn p{margin:0;font-size:13px;color:#dff7f8}
+
+    /* ---------- footer ---------- */
+    footer{margin-top:30px;text-align:center;padding:18px;color:#bfeff1;font-size:13px}
+
+    /* ---------- responsive ---------- */
+    @media (max-width:920px){
+      .hero{flex-direction:column;align-items:flex-start;padding:20px}
+      .hero-left{max-width:100%}
+      .hero-title{font-size:36px}
+      .about-grid{flex-direction:column}
+      .about-right{width:100%}
+      .wrap{padding:12px}
+    }
+    @media (max-width:520px){
+      .hero-title{font-size:28px}
+      nav{flex-direction:column;gap:10px;align-items:flex-start}
+      .nav-links a{margin-left:8px}
+      .profile{width:140px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- NAV -->
+    <nav>
+      <div class="brand">
+        <div class="logo">EF</div>
+        <div>
+          <h1 style="margin:0;color:var(--teal)">EMAN FATIMA</h1>
+          <div style="font-size:12px;color:#bfeff1;margin-top:4px">Student | Beginner developer | designer</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="title-small">COMPUTER SCIENCE STUDENT</div>
+        <h2 class="hero-title">EMAN FATIMA</h2>
+        <div class="hero-sub">I design posters, build simple websites, and create educational games. This portfolio contains projects from Canva, Scratch, HTML/CSS, and C++ classroom work.</div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile"><img src="https://image2url.com/images/1764606722500-4b9b7b42-e203-4436-8282-793f6bc5db96.png" alt="profile"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT CARD -->
+    <div class="card about">
+      <div class="about-grid">
+        <div class="about-left">
+          <h2>About Me</h2>
+          <p>I am a student passionate about creativity and technology. I enjoy designing modern visuals in Canva, creating interactive games with Scratch, and building beginner-friendly programs using C++.</p>
+          <p>This portfolio demonstrates my learning progress with real class projects: a Canva poster, a Scratch educational game, a 2-page portfolio website, and a console-based Library Management System built in C++.</p>
+
+          <div class="skills">
+            <h3>Skills</h3>
+
+            <div class="skill-item">
+              <div class="skill-label"><span>HTML & CSS</span><span>80%</span></div>
+              <div class="bar"><i style="width:80%"></i></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label"><span>Canva Design</span><span>92%</span></div>
+              <div class="bar"><i style="width:92%"></i></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label"><span>C++ (beginner)</span><span>70%</span></div>
+              <div class="bar"><i style="width:70%"></i></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label"><span>Scratch</span><span>88%</span></div>
+              <div class="bar"><i style="width:88%"></i></div>
+            </div>
+
+          </div>
+        </div>
+
+        <aside class="about-right">
+          <div class="info-box">
+            <h4>Education</h4>
+            <p>Kinnaird College for Women — Dept. of Computer Science</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Location</h4>
+            <p>Lahore, Pakistan</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Languages</h4>
+            <p>English, Urdu</p>
+          </div>
+
+          <div class="card" style="background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.08)); margin-top:10px; text-align:center">
+            <h4 style="margin:4px 0 10px 0;color:var(--teal)">Contact</h4>
+
+            <div class="contact-row">
+              <a class="contact-btn" href="mailto:example@gmail.com">
+                <div class="contact-icon">@</div>
+                <p>Email</p>
+              </a>
+
+              <a class="contact-btn" href="tel:+923001234567">
+                <div class="contact-icon">☎</div>
+                <p>Call</p>
+              </a>
+
+              <a class="contact-btn" href="https://instagram.com/yourusername" target="_blank">
+                <div class="contact-icon">IG</div>
+                <p>Instagram</p>
+              </a>
+
+              <a class="contact-btn" href="https://linkedin.com/in/yourprofile" target="_blank">
+                <div class="contact-icon">in</div>
+                <p>LinkedIn</p>
+              </a>
+            </div>
+
+          </div>
+
+        </aside>
+      </div>
+    </div>
+
+    <footer>© 2025 Eman Fatima — Student | Beginner developer | designer</footer>
+  </div>
+</body>
+</html>

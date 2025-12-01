@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Eman Fatima — Projects</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg-dark: #02383a;
+      --teal: #00c4d1;
+      --cyan: #00e6f0;
+      --card: rgba(0,0,0,0.35);
+      --text: #eafcff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(0,230,240,0.06), transparent 8%),
+        linear-gradient(180deg, var(--bg-dark) 0%, #003f3f 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      min-height:100vh;
+    }
+
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+
+    nav{
+      display:flex;align-items:center;justify-content:space-between;padding:18px 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border-radius:14px;box-shadow:0 18px 30px rgba(0,0,0,0.45);margin-bottom:30px;
+    }
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--cyan));display:flex;align-items:center;justify-content:center;font-weight:700;color:#002b2b}
+    .nav-links a{color:var(--text);text-decoration:none;margin-left:18px;font-weight:600;padding:8px 12px;border-radius:999px}
+    .nav-links a.active,
+    .nav-links a:hover{color:#001d1f;background:linear-gradient(90deg,var(--teal),var(--cyan));box-shadow:0 6px 20px rgba(0,206,220,0.14)}
+
+    .page-title{text-align:center;margin-bottom:20px}
+    .page-title h2{color:var(--cyan);font-size:40px;text-shadow:0 10px 26px rgba(0,230,240,0.08);margin:0}
+    .page-title p{color:#cfeff0;margin-top:8px}
+
+    /* projects grid */
+    .projects{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:18px 0;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:14px;border:1px solid rgba(0,0,0,0.22);
+      box-shadow:0 18px 34px rgba(0,0,0,0.45);
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .card img{width:100%;height:230px;object-fit:cover;border-radius:8px}
+    .card h3{color:var(--teal);margin:12px 0 6px 0}
+    .card p{color:#dff7f8;text-align:center;font-size:14px;line-height:1.45}
+
+    /* buttons row */
+    .view-btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--teal),var(--cyan));
+      color:#001d1f;text-decoration:none;font-weight:700;box-shadow:0 8px 26px rgba(0,206,220,0.12)
+    }
+
+    /* contact area */
+    .contact-card{margin-top:22px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06));display:flex;justify-content:center;gap:18px}
+    .contact-link{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text);width:100px;padding:8px;border-radius:10px;border:1px solid rgba(0,230,240,0.06)}
+    .contact-link .ico{width:44px;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--cyan));display:flex;align-items:center;justify-content:center;color:#002b2b;font-weight:700;margin-bottom:8px;box-shadow:0 8px 26px rgba(0,230,240,0.12)}
+
+    footer{margin-top:28px;text-align:center;padding:16px;color:#bfeff1}
+
+    @media (max-width:980px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:580px){.projects{grid-template-columns:1fr}.nav-links a{margin-left:10px}.logo{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <nav>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">EF</div>
+        <div>
+          <div style="font-weight:700;color:var(--teal);letter-spacing:1px">EMAN FATIMA</div>
+          <div style="font-size:12px;color:#cfeff0">Student | Beginner developer | designer</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+      </div>
+    </nav>
+
+    <div class="page-title">
+      <h2>My Projects</h2>
+      <p>Four classroom & personal projects demonstrating design and development skills.</p>
+    </div>
+
+    <section class="projects">
+      <!-- Project 1 -->
+      <article class="card">
+        <img src="https://image2url.com/images/1764606912029-5c6aab67-8031-43bf-9ae5-3103e3060753.jpg" alt="Human vs AI poster">
+        <h3>Human vs AI — Canva Poster</h3>
+        <p>A modern poster contrasting human creativity, emotion and intuition with AI strengths such as speed and automation. Designed in Canva using neon teal palette and layered textures.</p>
+        <a class="view-btn" href="https://image2url.com/images/1764606912029-5c6aab67-8031-43bf-9ae5-3103e3060753.jpg" target="_blank">Open Image</a>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <img src="https://image2url.com/images/1764607118724-8c1861f6-a56e-4bf2-a982-5515ae8971f7.png" alt="Scratch Pollution game">
+        <h3>Pollution Game — Scratch</h3>
+        <p>An educational Scratch game where players collect clean objects and avoid pollutants. Teaches event handling, loops, scores and simple animations.</p>
+        <a class="view-btn" href="https://scratch.mit.edu" target="_blank">Open Scratch</a>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <img src="https://image2url.com/images/1764608877595-53f3dbbb-ecb6-4051-86ca-23052a78ff64.jpg" alt="portfolio site screenshot">
+        <h3>Portfolio Website — HTML & CSS</h3>
+        <p>A 2-page portfolio built only with HTML and internal CSS. Uses semantic structure, responsive layout and neon-themed visual style.</p>
+        <a class="view-btn" href="index.html">View Site</a>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card">
+        <img src="https://image2url.com/images/1764607759792-bfb2e939-74d9-447d-a7a6-fe0e5503a7fd.png" alt="library management">
+        <h3>Library Management — C++</h3>
+        <p>A console-based C++ program with structures, arrays, and file handling. Beginner-friendly implementation for classroom learning.</p>
+        <a class="view-btn" href="#">View Project</a>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact-card">
+      <a class="contact-link" href="mailto:example@gmail.com">
+        <div class="ico">@</div><div>Email</div>
+      </a>
+
+      <a class="contact-link" href="tel:+923001234567">
+        <div class="ico">☎</div><div>Call</div>
+      </a>
+
+      <a class="contact-link" href="https://instagram.com/yourusername" target="_blank">
+        <div class="ico">IG</div><div>Instagram</div>
+      </a>
+
+      <a class="contact-link" href="https://linkedin.com/in/yourprofile" target="_blank">
+        <div class="ico">in</div><div>LinkedIn</div>
+      </a>
+    </div>
+
+    <footer>© 2025 Eman Fatima — Student | Beginner developer | designer</footer>
+  </div>
+</body>
+</html>
